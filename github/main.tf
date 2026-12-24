@@ -79,3 +79,17 @@ resource "github_branch_protection" "main" {
     contexts = lookup(local.required_checks, each.key, [])
   }
 }
+
+# Dependabot alerts: GitHub warns when a dependency has a known vulnerability.
+resource "github_repository_vulnerability_alerts" "this" {
+  for_each = toset(local.repo_names)
+
+  repository = each.key
+  enabled    = true
+
+  depends_on = [
+    github_repository.demo_infra,
+    github_repository.demo_app,
+    github_repository.demo_gitops,
+  ]
+}
