@@ -1,0 +1,9 @@
+# Terraform local working files — never commit state or provider binaries
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+
+# Kubeconfig written by the kind provider — contains cluster-admin credentials
+demo-config
