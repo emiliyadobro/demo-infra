@@ -1,0 +1,12 @@
+# Findings we accept on purpose. Every entry needs a reason.
+
+# Public repos: this is a learning lab with no private code, and Argo CD can
+# pull from them without credentials.
+GIT-0001
+
+# Signed commits not required: solo lab, commit signing isn't set up.
+GIT-0004
+
+# Alerts ARE enabled, through github_repository_vulnerability_alerts in
+# github/main.tf. Trivy only looks at the older, deprecated argument.
+GIT-0003
