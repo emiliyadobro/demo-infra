@@ -75,6 +75,7 @@ resource "github_branch_protection" "main" {
   pattern       = "main"
 
   required_status_checks {
-    strict = true
+    strict   = true
+    contexts = lookup(local.required_checks, each.key, [])
   }
 }

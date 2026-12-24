@@ -5,4 +5,10 @@ variable "repo_owner" {
 
 locals {
   repo_names = ["demo-infra", "demo-app", "demo-gitops"]
+
+  # Checks that must pass before merging to main. Names must match what GitHub
+  # shows on the PR. Only list a repo here once its workflow reports them.
+  required_checks = {
+    "demo-app" = ["build", "checks / test", "checks / lint", "checks / scan"]
+  }
 }
